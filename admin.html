@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>reisyo😅casino 管理パネル</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #111827;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 520px;
+      background-color: #1f2937;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: fit-content;
+    }
+    h1 { font-size: 1.15rem; color: #fbbf24; }
+    .group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.85rem; color: #d1d5db; font-weight: bold; }
+    input {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #4b5563;
+      background-color: #111827;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-amber { background-color: #f59e0b; color: #111827; flex: 1; }
+    .btn-blue { background-color: #3b82f6; color: #ffffff; }
+    .btn-dark { background-color: #374151; color: #ffffff; font-size: 0.8rem; padding: 6px 10px; }
+    .status { min-height: 22px; font-size: 0.9rem; font-weight: bold; color: #fde047; }
+    .list { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #111827;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>reisyo😅casino 管理者コンソール</h1>
+
+    <div class="group">
+      <label for="admin-key">管理者キー（サーバー環境変数 ADMIN_SECRET）</label>
+      <input type="password" id="admin-key" placeholder="管理者キーを入力">
+    </div>
+
+    <div class="group">
+      <label for="target-player-id">対象プレイヤーID</label>
+      <input type="text" id="target-player-id" placeholder="例: reisyo01">
+    </div>
+
+    <div class="group">
+      <label for="grant-amount">渡すコイン数（マイナスで減算も可）</label>
+      <input type="number" id="grant-amount" value="500" step="10">
+    </div>
+
+    <div class="row">
+      <button class="btn-dark" data-add="100">+100</button>
+      <button class="btn-dark" data-add="500">+500</button>
+      <button class="btn-dark" data-add="1000">+1000</button>
+      <button class="btn-blue" id="btn-refresh">一覧更新</button>
+    </div>
+
+    <button class="btn-amber" id="btn-grant">指定IDにコインを渡す</button>
+
+    <div class="status" id="status-msg"></div>
+
+    <div class="group">
+      <label>登録プレイヤー一覧</label>
+      <div class="list" id="user-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const keyInput = document.getElementById('admin-key');
+    const idInput = document.getElementById('target-player-id');
+    const amtInput = document.getElementById('grant-amount');
+    const statusEl = document.getElementById('status-msg');
+    const listEl = document.getElementById('user-list');
+
+    document.querySelectorAll('[data-add]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        amtInput.value = btn.dataset.add;
+      });
+    });
+
+    async function loadUsers() {
+      const adminKey = keyInput.value;
+      if (!adminKey) {
+        statusEl.textContent = '管理者キーを入力してください。';
+        return;
+      }
+      const res = await fetch('/api/admin/grant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminKey, action: 'list' })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        statusEl.textContent = data.error || '取得失敗';
+        return;
+      }
+      listEl.innerHTML = '';
+      (data.users || []).forEach(u => {
+        const row = document.createElement('div');
+        row.className = 'item';
+        row.innerHTML = `<strong>${u.player_id}</strong><span>${u.balance} コイン</span>`;
+        row.style.cursor = 'pointer';
+        row.addEventListener('click', () => { idInput.value = u.player_id; });
+        listEl.appendChild(row);
+      });
+      statusEl.textContent = 'プレイヤー一覧を更新しました。';
+    }
+
+    document.getElementById('btn-refresh').addEventListener('click', loadUsers);
+
+    document.getElementById('btn-grant').addEventListener('click', async () => {
+      const adminKey = keyInput.value;
+      const playerId = idInput.value.trim();
+      const amount = Number(amtInput.value);
+
+      const res = await fetch('/api/admin/grant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminKey, playerId, amount, action: 'grant' })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        statusEl.textContent = data.error || '付与失敗';
+        return;
+      }
+      statusEl.textContent = `${data.playerId} に ${data.granted} コイン反映（残高: ${data.balance}）`;
+      loadUsers();
+    });
+  </script>
+</body>
+</html>
