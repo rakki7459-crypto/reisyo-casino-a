@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>reisyo😅casino</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #143d31;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      background-color: #1f5c4a;
+      border: 4px solid #0e2c23;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ヘッダー */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: bold;
+      letter-spacing: 0.03em;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .user-chip {
+      background-color: #154235;
+      border: 1px solid #2d7a63;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: bold;
+      color: #d1fae5;
+    }
+
+    /* ログイン画面 */
+    .auth-box {
+      background-color: #154235;
+      border: 2px solid #2d7a63;
+      border-radius: 12px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .auth-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .auth-desc {
+      font-size: 0.85rem;
+      color: #d1fae5;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #a7f3d0;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #2d7a63;
+      background-color: #0e2c23;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .field-input:focus {
+      outline: 2px solid #fde047;
+      border-color: transparent;
+    }
+
+    .auth-error {
+      color: #fca5a5;
+      font-size: 0.85rem;
+      font-weight: bold;
+      min-height: 20px;
+      text-align: center;
+    }
+
+    /* 共有コイン残高バー */
+    .wallet-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0e2c23;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 1.05rem;
+    }
+
+    .wallet-bar span {
+      color: #fde047;
+      font-size: 1.2rem;
+    }
+
+    /* ロビーカード */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .game-card {
+      background-color: #154235;
+      border: 2px solid #2d7a63;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .game-card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .game-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .game-card p {
+      font-size: 0.85rem;
+      color: #d1fae5;
+    }
+
+    .play-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* 共通ゲームヘッダー・説明パネル */
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding-bottom: 10px;
+      gap: 8px;
+    }
+
+    .game-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+    }
+
+    .game-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .help-box {
+      background-color: #0e2c23;
+      border: 1px solid #2d7a63;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #d1fae5;
+    }
+
+    .help-box ul {
+      padding-left: 18px;
+    }
+
+    .help-box li + li {
+      margin-top: 4px;
+    }
+
+    .area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-height: 112px;
+    }
+
+    .label {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #d1fae5;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card {
+      width: 58px;
+      height: 84px;
+      background-color: #ffffff;
+      color: #111827;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+      user-select: none;
+    }
+
+    .card.red {
+      color: #dc2626;
+    }
+
+    .card.hidden {
+      background: repeating-linear-gradient(
+        45deg,
+        #1e3a8a,
+        #1e3a8a 6px,
+        #1d4ed8 6px,
+        #1d4ed8 12px
+      );
+      border: 2px solid #ffffff;
+    }
+
+    .card-center {
+      align-self: center;
+      font-size: 1.35rem;
+    }
+
+    .message-box {
+      text-align: center;
+      font-size: 1.02rem;
+      font-weight: bold;
+      min-height: 28px;
+      color: #fde047;
+    }
+
+    /* ハイアンドロー連勝ステータス */
+    .hl-streak-bar {
+      display: flex;
+      justify-content: space-around;
+      background-color: #0e2c23;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hl-streak-bar span {
+      color: #fde047;
+    }
+
+    .hl-odds-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 132px;
+      padding: 10px 14px;
+    }
+
+    .hl-odds-sub {
+      font-size: 0.78rem;
+      color: #fef08a;
+    }
+
+    /* ベットUI */
+    .bet-box {
+      background-color: #154235;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bet-summary {
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .bet-summary span {
+      color: #fde047;
+    }
+
+    .chips {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 3px dashed #ffffff;
+      font-weight: bold;
+      font-size: 0.82rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+      white-space: nowrap;
+    }
+
+    .chip-10 { background-color: #3b82f6; }
+    .chip-50 { background-color: #ef4444; }
+    .chip-100 { background-color: #111827; }
+    .chip-all { background-color: #eab308; color: #111827; border-color: #111827; }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    /* 回転ルーレットUI */
+    .roulette-stage {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px auto;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 22px solid #fde047;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+      z-index: 5;
+    }
+
+    #rl-wheel-svg {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 5px solid #fde047;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      will-change: transform;
+    }
+
+    .wheel-hub {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background-color: #0e2c23;
+      border: 3px solid #fde047;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .wheel-hub-num {
+      font-size: 1.25rem;
+      font-weight: bold;
+      line-height: 1.1;
+    }
+
+    .wheel-hub-color {
+      font-size: 0.62rem;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+    }
+
+    .rl-bet-panel {
+      background-color: #154235;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rl-group-label {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #a7f3d0;
+      margin-bottom: 2px;
+      text-align: center;
+    }
+
+    .rl-number-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .rl-num-btn {
+      padding: 6px 2px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      color: #ffffff;
+    }
+
+    .rl-num-green { background-color: #16a34a; }
+    .rl-num-red { background-color: #dc2626; }
+    .rl-num-black { background-color: #1f2937; border: 1px solid #4b5563; }
+
+    .choice-btn.active {
+      outline: 3px solid #fde047;
+    }
+
+    .choice-btn.has-bet {
+      box-shadow: inset 0 0 0 2px #fde047;
+    }
+
+    .rl-slots-box {
+      background-color: #0e2c23;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rl-slots-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #d1fae5;
+    }
+
+    .rl-slot-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #184a3c;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      gap: 8px;
+    }
+
+    .rl-slot-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rl-slot-amount {
+      color: #fde047;
+      font-weight: bold;
+    }
+
+    .rl-slot-remove {
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      background-color: #991b1b;
+      color: #ffffff;
+      border-radius: 6px;
+    }
+
+    .color-red { color: #f87171; }
+    .color-black { color: #e5e7eb; }
+    .color-green { color: #4ade80; }
+
+    button {
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-primary { background-color: #10b981; color: #ffffff; }
+    .btn-blue { background-color: #3b82f6; color: #ffffff; }
+    .btn-purple { background-color: #7c3aed; color: #ffffff; }
+    .btn-red { background-color: #ef4444; color: #ffffff; }
+    .btn-dark { background-color: #374151; color: #ffffff; }
+    .btn-gold { background-color: #eab308; color: #111827; }
+    .btn-help { background-color: #0f766e; color: #ffffff; }
+
+    .hidden-el {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- ヘッダー -->
+    <div class="top-bar">
+      <div class="brand">reisyo😅casino</div>
+      <div class="user-bar hidden-el" id="user-bar">
+        <span class="user-chip" id="current-user-label">ID: -</span>
+        <button class="btn-dark" id="btn-logout" style="padding: 5px 10px; font-size: 0.8rem;">ログアウト</button>
+      </div>
+    </div>
+
+    <!-- ログイン / 新規登録エリア -->
+    <div id="view-auth" class="auth-box">
+      <div class="auth-title">プレイヤーログイン</div>
+      <p class="auth-desc">
+        プレイヤーIDとパスワードを入力してください。<br>
+        新しいIDの場合は初期コイン（1000）で自動登録されます。
+      </p>
+
+      <div class="field-group">
+        <label class="field-label" for="login-id">プレイヤーID</label>
+        <input type="text" id="login-id" class="field-input" placeholder="例: reisyo01" autocomplete="username">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="login-password">パスワード</label>
+        <input type="password" id="login-password" class="field-input" placeholder="4文字以上推奨" autocomplete="current-password">
+      </div>
+
+      <div class="auth-error" id="auth-error"></div>
+
+      <button class="btn-primary" id="btn-login-submit" style="padding: 12px; font-size: 1rem;">
+        ログインして遊ぶ
+      </button>
+    </div>
+
+    <!-- ログイン後エリア -->
+    <div id="main-logged-in" class="hidden-el" style="display: flex; flex-direction: column; gap: 16px;">
+      <!-- 共有コイン残高 -->
+      <div class="wallet-bar">
+        <div>コイン残高: <span id="balance">1000</span> コイン</div>
+        <button class="btn-gold hidden-el" id="btn-rescue" style="padding: 6px 12px; font-size: 0.85rem;">救済 +500</button>
+      </div>
+
+      <!-- ロビー（ゲーム選択画面） -->
+      <div id="view-lobby" class="lobby-grid">
+        <div class="game-card">
+          <div class="game-card-info">
+            <h3>1. ブラックジャック</h3>
+            <p>21に近づける定番カードゲーム（BJ配当 2.5倍）</p>
+          </div>
+          <button class="btn-primary play-btn" data-open-game="bj">遊ぶ</button>
+        </div>
+
+        <div class="game-card">
+          <div class="game-card-info">
+            <h3>2. ハイアンドロー</h3>
+            <p>連勝で倍率乗算！1回でも外れたら全額没収</p>
+          </div>
+          <button class="btn-primary play-btn" data-open-game="hl">遊ぶ</button>
+        </div>
+
+        <div class="game-card">
+          <div class="game-card-info">
+            <h3>3. ルーレット</h3>
+            <p>最大4枠まで個別ベット可能（1点36倍・ダズン3倍・他2倍）</p>
+          </div>
+          <button class="btn-primary play-btn" data-open-game="rl">遊ぶ</button>
+        </div>
+      </div>
+
+      <!-- ゲーム1: ブラックジャック -->
+      <div id="view-bj" class="hidden-el">
+        <div class="game-header">
+          <div class="game-title">ブラックジャック</div>
+          <div class="game-header-actions">
+            <button class="btn-help" data-toggle-help="bj-help" style="padding: 6px 12px; font-size: 0.85rem;">説明</button>
+            <button class="btn-dark" data-back-lobby style="padding: 6px 12px; font-size: 0.85rem;">ロビーへ</button>
+          </div>
+        </div>
+
+        <div class="help-box hidden-el" id="bj-help">
+          <ul>
+            <li>手札の合計を<strong>21</strong>に近づけるゲームです（21を超えるとバーストで即負け）。</li>
+            <li><strong>A</strong>は1または11、<strong>J・Q・K</strong>は10として数えます。</li>
+            <li>ディーラーは合計が<strong>17以上</strong>になるまでカードを引き続けます。</li>
+            <li><strong>配当</strong>：通常勝利 <strong>2倍</strong> ／ 最初の2枚で21（BJ） <strong>2.5倍</strong> ／ 引き分けは返金。</li>
+          </ul>
+        </div>
+
+        <div class="area" style="margin-top: 12px;">
+          <div class="label">DEALER (<span id="bj-dealer-score">?</span>)</div>
+          <div class="cards" id="bj-dealer-cards"></div>
+        </div>
+
+        <div class="message-box" id="bj-message">ベット額を選んでください</div>
+
+        <div class="area">
+          <div class="label">PLAYER (<span id="bj-player-score">0</span>)</div>
+          <div class="cards" id="bj-player-cards"></div>
+        </div>
+
+        <div class="bet-box" id="bj-bet-box">
+          <div class="bet-summary">現在のベット: <span id="bj-bet-val">0</span> コイン</div>
+          <div class="chips" data-bet-target="bj">
+            <button class="chip-btn chip-10" data-amount="10">+10</button>
+            <button class="chip-btn chip-50" data-amount="50">+50</button>
+            <button class="chip-btn chip-100" data-amount="100">+100</button>
+            <button class="chip-btn chip-all" data-allin="bj">ALL</button>
+          </div>
+          <div class="action-row">
+            <button class="btn-dark" id="bj-clear">クリア</button>
+            <button class="btn-primary" id="bj-deal" disabled>ディール</button>
+          </div>
+        </div>
+
+        <div class="action-row hidden-el" id="bj-play-actions">
+          <button class="btn-blue" id="bj-hit">ヒット</button>
+          <button class="btn-red" id="bj-stand">スタンド</button>
+        </div>
+
+        <div class="action-row hidden-el" id="bj-end-actions">
+          <button class="btn-gold" id="bj-next">次のラウンド</button>
+        </div>
+      </div>
+
+      <!-- ゲーム2: ハイアンドロー -->
+      <div id="view-hl" class="hidden-el">
+        <div class="game-header">
+          <div class="game-title">ハイアンドロー</div>
+          <div class="game-header-actions">
+            <button class="btn-help" data-toggle-help="hl-help" style="padding: 6px 12px; font-size: 0.85rem;">説明</button>
+            <button class="btn-dark" data-back-lobby style="padding: 6px 12px; font-size: 0.85rem;">ロビーへ</button>
+          </div>
+        </div>
+
+        <div class="help-box hidden-el" id="hl-help">
+          <ul>
+            <li>次に出るカードが今の数字（<strong>A=1 〜 K=13</strong>）より<strong>高い(HIGH)</strong>か<strong>低い(LOW)</strong>かを予想します。</li>
+            <li>当たりにくい数字を当てるほど倍率が高くなり、当てやすい予想ほど低倍率になります。</li>
+            <li><strong>連勝乗算</strong>：連続で当てるたびに倍率が掛け算で増え、好きなタイミングで<strong>「ここで確定して受け取る」</strong>ができます。</li>
+            <li><strong>注意</strong>：同じ数字が出た場合や1回でも外れた場合は、積み上げたポットを含め<strong>全額没収</strong>です。</li>
+          </ul>
+        </div>
+
+        <div class="hl-streak-bar" style="margin-top: 10px;">
+          <div>連勝: <span id="hl-streak-count">0</span> 勝</div>
+          <div>累積倍率: <span id="hl-total-mult">1.00</span> 倍</div>
+          <div>現在ポット: <span id="hl-pot-val">0</span> コイン</div>
+        </div>
+
+        <div class="area" style="margin-top: 10px;">
+          <div class="label">カード履歴（A=1 〜 K=13／同数はハズレ）</div>
+          <div class="cards" id="hl-card-area"></div>
+        </div>
+
+        <div class="message-box" id="hl-message">ベット額を選んで開始してください</div>
+
+        <div class="bet-box" id="hl-bet-box">
+          <div class="bet-summary">初期ベット: <span id="hl-bet-val">0</span> コイン</div>
+          <div class="chips" data-bet-target="hl">
+            <button class="chip-btn chip-10" data-amount="10">+10</button>
+            <button class="chip-btn chip-50" data-amount="50">+50</button>
+            <button class="chip-btn chip-100" data-amount="100">+100</button>
+            <button class="chip-btn chip-all" data-allin="hl">ALL</button>
+          </div>
+          <div class="action-row">
+            <button class="btn-dark" id="hl-clear">クリア</button>
+            <button class="btn-primary" id="hl-start" disabled>チャレンジ開始</button>
+          </div>
+        </div>
+
+        <div class="action-row hidden-el" id="hl-guess-actions">
+          <button class="btn-blue hl-odds-btn" id="hl-high">
+            <span>HIGH（高い）</span>
+            <span class="hl-odds-sub" id="hl-high-odds">-</span>
+          </button>
+          <button class="btn-red hl-odds-btn" id="hl-low">
+            <span>LOW（低い）</span>
+            <span class="hl-odds-sub" id="hl-low-odds">-</span>
+          </button>
+        </div>
+
+        <div class="action-row hidden-el" id="hl-cashout-row">
+          <button class="btn-gold" id="hl-cashout">ここで確定して受け取る</button>
+        </div>
+
+        <div class="action-row hidden-el" id="hl-end-actions">
+          <button class="btn-gold" id="hl-next">もう一度挑戦</button>
+        </div>
+      </div>
+
+      <!-- ゲーム3: ルーレット -->
+      <div id="view-rl" class="hidden-el">
+        <div class="game-header">
+          <div class="game-title">ルーレット</div>
+          <div class="game-header-actions">
+            <button class="btn-help" data-toggle-help="rl-help" style="padding: 6px 12px; font-size: 0.85rem;">説明</button>
+            <button class="btn-dark" data-back-lobby style="padding: 6px 12px; font-size: 0.85rem;">ロビーへ</button>
+          </div>
+        </div>
+
+        <div class="help-box hidden-el" id="rl-help">
+          <ul>
+            <li><strong>0〜36</strong>の円盤が回転し、上の黄色い針が止まった数字で勝敗が決まります。</li>
+            <li>賭けたい場所を選んでから下のチップを押すと、<strong>最大4枠</strong>まで同時に個別ベットできます。</li>
+            <li><strong>配当倍率</strong>：色・偶数/奇数・LOW(1-18)/HIGH(19-36)は <strong>2倍</strong> ／ ダズン(12個単位)は <strong>3倍</strong> ／ 1点がけ(0〜36)は <strong>36倍</strong>（0が出た場合、1点がけ以外はハズレ）。</li>
+          </ul>
+        </div>
+
+        <div class="area" style="margin-top: 6px; min-height: 216px;">
+          <div class="roulette-stage">
+            <div class="wheel-pointer"></div>
+            <svg id="rl-wheel-svg" viewBox="-120 -120 240 240"></svg>
+            <div class="wheel-hub">
+              <div class="wheel-hub-num" id="rl-num">-</div>
+              <div class="wheel-hub-color" id="rl-color">READY</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="message-box" id="rl-message">賭ける場所と各枠の掛け金を選んでスピン！</div>
+
+        <div class="rl-bet-panel">
+          <div class="rl-group-label">色・偶奇・ハイロウ（2倍）</div>
+          <div class="action-row">
+            <button class="btn-red choice-btn active" data-rl-choice="red">赤</button>
+            <button class="btn-dark choice-btn" data-rl-choice="black">黒</button>
+            <button class="btn-blue choice-btn" data-rl-choice="even">偶数</button>
+            <button class="btn-blue choice-btn" data-rl-choice="odd">奇数</button>
+            <button class="btn-purple choice-btn" data-rl-choice="low">LOW (1-18)</button>
+            <button class="btn-purple choice-btn" data-rl-choice="high">HIGH (19-36)</button>
+          </div>
+
+          <div class="rl-group-label" style="margin-top: 4px;">ダズン（3倍）</div>
+          <div class="action-row">
+            <button class="btn-dark choice-btn" data-rl-choice="dozen1">1st 12 (1-12)</button>
+            <button class="btn-dark choice-btn" data-rl-choice="dozen2">2nd 12 (13-24)</button>
+            <button class="btn-dark choice-btn" data-rl-choice="dozen3">3rd 12 (25-36)</button>
+          </div>
+
+          <div class="rl-group-label" style="margin-top: 4px;">1点がけ / ストレートアップ（36倍）</div>
+          <div class="rl-number-grid" id="rl-number-grid"></div>
+        </div>
+
+        <div class="rl-slots-box">
+          <div class="rl-slots-header">
+            <span>賭け枠（<span id="rl-slot-count">0</span> / 4 枠）</span>
+            <span>合計: <span id="rl-bet-val" style="color: #fde047;">0</span> コイン</span>
+          </div>
+          <div id="rl-slots-list"></div>
+        </div>
+
+        <div class="bet-box">
+          <div class="bet-summary">
+            選択中の枠: <span id="rl-choice-label">赤（2倍）</span> に掛け金を追加
+          </div>
+          <div class="chips" data-bet-target="rl">
+            <button class="chip-btn chip-10" data-amount="10">+10</button>
+            <button class="chip-btn chip-50" data-amount="50">+50</button>
+            <button class="chip-btn chip-100" data-amount="100">+100</button>
+            <button class="chip-btn chip-all" data-allin="rl">ALL</button>
+          </div>
+          <div class="action-row">
+            <button class="btn-dark" id="rl-clear">全枠クリア</button>
+            <button class="btn-primary" id="rl-spin" disabled>スピン！</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_USERS_KEY = 'reisyo_casino_users_v1';
+    const STORAGE_SESSION_KEY = 'reisyo_casino_session_v1';
+    const INITIAL_COINS = 1000;
+
+    const MAX_RL_SLOTS = 4;
+    const SUITS = ['♠', '♥', '♦', '♣'];
+    const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+    const RED_NUMBERS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+    const WHEEL_NUMBERS = [
+      0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10,
+      5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26
+    ];
+
+    // ユーザー＆ゲーム状態
+    let currentUserId = null;
+    let balance = INITIAL_COINS;
+    let isRouletteSpinning = false;
+    const bets = { bj: 0, hl: 0 };
+    let rlSlots = [];
+
+    // ハイアンドロー連勝状態
+    let hlDeck = [];
+    let hlCurrentCard = null;
+    let hlStreak = 0;
+    let hlMultiplier = 1;
+    let hlActive = false;
+    let hlCurrentOdds = { high: null, low: null };
+
+    // 要素参照
+    const authViewEl = document.getElementById('view-auth');
+    const mainLoggedInEl = document.getElementById('main-logged-in');
+    const userBarEl = document.getElementById('user-bar');
+    const currentUserLabelEl = document.getElementById('current-user-label');
+    const loginIdInput = document.getElementById('login-id');
+    const loginPasswordInput = document.getElementById('login-password');
+    const authErrorEl = document.getElementById('auth-error');
+    const balanceEl = document.getElementById('balance');
+    const rescueBtn = document.getElementById('btn-rescue');
+
+    const views = {
+      lobby: document.getElementById('view-lobby'),
+      bj: document.getElementById('view-bj'),
+      hl: document.getElementById('view-hl'),
+      rl: document.getElementById('view-rl')
+    };
+
+    // ==========================================
+    // アカウント＆コイン記録（将来API連携しやすい層）
+    // ==========================================
+    function loadAllUsersStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_USERS_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAllUsersStore(store) {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(store));
+    }
+
+    // パスワードの簡易ハッシュ化（平文保存を避けるための最低限の変換）
+    async function hashPassword(password) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(`reisyo_casino:${password}`);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    function persistCurrentBalance() {
+      if (!currentUserId) return;
+      const store = loadAllUsersStore();
+      if (!store[currentUserId]) return;
+      // 進行中のベットも含めた総保有コインを記録
+      const activeBetTotal = bets.bj + (hlActive ? 0 : bets.hl) + getRouletteTotalBet();
+      store[currentUserId].balance = balance + activeBetTotal;
+      store[currentUserId].updatedAt = new Date().toISOString();
+      saveAllUsersStore(store);
+    }
+
+    async function handleLogin() {
+      authErrorEl.textContent = '';
+      const rawId = loginIdInput.value.trim();
+      const rawPw = loginPasswordInput.value;
+
+      if (!/^[a-zA-Z0-9_-]{2,20}$/.test(rawId)) {
+        authErrorEl.textContent = 'プレイヤーIDは半角英数字・_-で2〜20文字にしてください。';
+        return;
+      }
+      if (rawPw.length < 4) {
+        authErrorEl.textContent = 'パスワードは4文字以上で入力してください。';
+        return;
+      }
+
+      const pwHash = await hashPassword(rawPw);
+      const store = loadAllUsersStore();
+
+      if (store[rawId]) {
+        if (store[rawId].passwordHash !== pwHash) {
+          authErrorEl.textContent = 'パスワードが一致しません。';
+          return;
+        }
+        currentUserId = rawId;
+        balance = Number(store[rawId].balance) || 0;
+      } else {
+        currentUserId = rawId;
+        balance = INITIAL_COINS;
+        store[rawId] = {
+          passwordHash: pwHash,
+          balance: INITIAL_COINS,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        saveAllUsersStore(store);
+      }
+
+      localStorage.setItem(STORAGE_SESSION_KEY, currentUserId);
+      loginPasswordInput.value = '';
+      enterLoggedInLobby();
+    }
+
+    function enterLoggedInLobby() {
+      authViewEl.classList.add('hidden-el');
+      mainLoggedInEl.classList.remove('hidden-el');
+      userBarEl.classList.remove('hidden-el');
+      currentUserLabelEl.textContent = `ID: ${currentUserId}`;
+      showView('lobby');
+      syncAllUI();
+    }
+
+    function handleLogout() {
+      if (isRouletteSpinning) return;
+      refundUnstartedBets();
+      persistCurrentBalance();
+      currentUserId = null;
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+      mainLoggedInEl.classList.add('hidden-el');
+      userBarEl.classList.add('hidden-el');
+      authViewEl.classList.remove('hidden-el');
+      authErrorEl.textContent = '';
+    }
+
+    document.getElementById('btn-login-submit').addEventListener('click', handleLogin);
+    loginPasswordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleLogin();
+    });
+    document.getElementById('btn-logout').addEventListener('click', handleLogout);
+
+    // ==========================================
+    // 共通残高＆画面制御
+    // ==========================================
+    function getRouletteTotalBet() {
+      return rlSlots.reduce((sum, s) => sum + s.amount, 0);
+    }
+
+    function changeBalance(delta) {
+      balance = Math.max(0, balance + delta);
+      persistCurrentBalance();
+      syncAllUI();
+    }
+
+    function showView(viewName) {
+      if (isRouletteSpinning) return;
+      refundUnstartedBets();
+      Object.keys(views).forEach(k => views[k].classList.add('hidden-el'));
+      views[viewName].classList.remove('hidden-el');
+      if (viewName === 'bj') resetBJRound();
+      if (viewName === 'hl') resetHLRound();
+      if (viewName === 'rl') renderRouletteSlots();
+      persistCurrentBalance();
+      syncAllUI();
+    }
+
+    function refundUnstartedBets() {
+      if (bets.bj > 0) {
+        balance += bets.bj;
+        bets.bj = 0;
+      }
+      if (!hlActive && bets.hl > 0) {
+        balance += bets.hl;
+        bets.hl = 0;
+      }
+      if (rlSlots.length > 0) {
+        balance += getRouletteTotalBet();
+        rlSlots = [];
+        renderRouletteSlots();
+      }
+    }
+
+    function syncAllUI() {
+      balanceEl.textContent = balance;
+      const rlTotal = getRouletteTotalBet();
+      const totalActiveBet = bets.bj + bets.hl + rlTotal;
+      rescueBtn.classList.toggle('hidden-el', !(balance === 0 && totalActiveBet === 0));
+
+      ['bj', 'hl'].forEach(g => {
+        const betValEl = document.getElementById(`${g}-bet-val`);
+        if (betValEl) betValEl.textContent = bets[g];
+
+        const container = document.querySelector(`.chips[data-bet-target="${g}"]`);
+        if (container) {
+          container.querySelectorAll('[data-amount]').forEach(btn => {
+            const amt = parseInt(btn.dataset.amount, 10);
+            btn.disabled = balance < amt;
+          });
+          const allBtn = container.querySelector('[data-allin]');
+          if (allBtn) allBtn.disabled = balance === 0;
+        }
+      });
+
+      const existingSlot = rlSlots.find(s => s.id === rlChoice.id);
+      const canAddNewSlot = Boolean(existingSlot) || rlSlots.length < MAX_RL_SLOTS;
+      const rlChipsContainer = document.querySelector('.chips[data-bet-target="rl"]');
+      if (rlChipsContainer) {
+        rlChipsContainer.querySelectorAll('[data-amount]').forEach(btn => {
+          const amt = parseInt(btn.dataset.amount, 10);
+          btn.disabled = isRouletteSpinning || !canAddNewSlot || balance < amt;
+        });
+        const allBtn = rlChipsContainer.querySelector('[data-allin]');
+        if (allBtn) allBtn.disabled = isRouletteSpinning || !canAddNewSlot || balance === 0;
+      }
+
+      document.getElementById('bj-clear').disabled = bets.bj === 0;
+      document.getElementById('bj-deal').disabled = bets.bj === 0;
+
+      document.getElementById('hl-clear').disabled = hlActive || bets.hl === 0;
+      document.getElementById('hl-start').disabled = hlActive || bets.hl === 0;
+
+      document.getElementById('rl-bet-val').textContent = rlTotal;
+      document.getElementById('rl-slot-count').textContent = rlSlots.length;
+      document.getElementById('rl-clear').disabled = isRouletteSpinning || rlSlots.length === 0;
+      document.getElementById('rl-spin').disabled = isRouletteSpinning || rlSlots.length === 0;
+    }
+
+    function addBet(game, amount) {
+      if (balance < amount) return;
+      if (game === 'rl') {
+        addRouletteBet(amount);
+        return;
+      }
+      balance -= amount;
+      bets[game] += amount;
+      persistCurrentBalance();
+      syncAllUI();
+    }
+
+    function clearBet(game) {
+      if (game === 'rl') {
+        balance += getRouletteTotalBet();
+        rlSlots = [];
+        renderRouletteSlots();
+        persistCurrentBalance();
+        syncAllUI();
+        return;
+      }
+      balance += bets[game];
+      bets[game] = 0;
+      persistCurrentBalance();
+      syncAllUI();
+    }
+
+    document.querySelectorAll('.chips').forEach(group => {
+      const game = group.dataset.betTarget;
+      group.querySelectorAll('[data-amount]').forEach(btn => {
+        btn.addEventListener('click', () => addBet(game, parseInt(btn.dataset.amount, 10)));
+      });
+      const allBtn = group.querySelector('[data-allin]');
+      if (allBtn) {
+        allBtn.addEventListener('click', () => addBet(game, balance));
+      }
+    });
+
+    rescueBtn.addEventListener('click', () => changeBalance(500));
+
+    document.querySelectorAll('[data-open-game]').forEach(btn => {
+      btn.addEventListener('click', () => showView(btn.dataset.openGame));
+    });
+    document.querySelectorAll('[data-back-lobby]').forEach(btn => {
+      btn.addEventListener('click', () => showView('lobby'));
+    });
+
+    document.querySelectorAll('[data-toggle-help]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.toggleHelp);
+        if (target) target.classList.toggle('hidden-el');
+      });
+    });
+
+    // カードユーティリティ
+    function createDeck() {
+      const d = [];
+      for (const suit of SUITS) {
+        RANKS.forEach((rank, idx) => {
+          d.push({ suit, rank, numValue: idx + 1 });
+        });
+      }
+      for (let i = d.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [d[i], d[j]] = [d[j], d[i]];
+      }
+      return d;
+    }
+
+    function renderCardNode(card, hidden = false) {
+      const el = document.createElement('div');
+      el.className = 'card';
+      if (hidden) {
+        el.classList.add('hidden');
+        return el;
+      }
+      if (card.suit === '♥' || card.suit === '♦') el.classList.add('red');
+      el.innerHTML = `
+        <div>${card.rank}</div>
+        <div class="card-center">${card.suit}</div>
+        <div style="align-self: flex-end;">${card.rank}</div>
+      `;
+      return el;
+    }
+
+    // ==========================================
+    // 1. ブラックジャック
+    // ==========================================
+    let bjDeck = [];
+    let bjPlayer = [];
+    let bjDealer = [];
+    let bjOver = false;
+
+    function bjScore(hand) {
+      let total = 0;
+      let aces = 0;
+      for (const c of hand) {
+        if (c.rank === 'A') {
+          aces += 1;
+          total += 11;
+        } else if (['J', 'Q', 'K'].includes(c.rank)) {
+          total += 10;
+        } else {
+          total += parseInt(c.rank, 10);
+        }
+      }
+      while (total > 21 && aces > 0) {
+        total -= 10;
+        aces -= 1;
+      }
+      return total;
+    }
+
+    function renderBJ() {
+      const dEl = document.getElementById('bj-dealer-cards');
+      const pEl = document.getElementById('bj-player-cards');
+      dEl.innerHTML = '';
+      pEl.innerHTML = '';
+
+      bjDealer.forEach((c, idx) => dEl.appendChild(renderCardNode(c, !bjOver && idx === 1)));
+      bjPlayer.forEach(c => pEl.appendChild(renderCardNode(c)));
+
+      document.getElementById('bj-player-score').textContent = bjPlayer.length ? bjScore(bjPlayer) : 0;
+      document.getElementById('bj-dealer-score').textContent = bjOver ? bjScore(bjDealer) : '?';
+    }
+
+    function finishBJ(outcome, text) {
+      bjOver = true;
+      const stake = bets.bj;
+      let payout = 0;
+      if (outcome === 'bj') payout = Math.floor(stake * 2.5);
+      else if (outcome === 'win') payout = stake * 2;
+      else if (outcome === 'push') payout = stake;
+
+      bets.bj = 0;
+      if (payout > 0) changeBalance(payout);
+      else {
+        persistCurrentBalance();
+        syncAllUI();
+      }
+
+      renderBJ();
+      document.getElementById('bj-message').textContent = payout > 0 ? `${text} (+${payout})` : text;
+      document.getElementById('bj-play-actions').classList.add('hidden-el');
+      document.getElementById('bj-end-actions').classList.remove('hidden-el');
+    }
+
+    function resetBJRound() {
+      bjDeck = [];
+      bjPlayer = [];
+      bjDealer = [];
+      bjOver = false;
+      renderBJ();
+      document.getElementById('bj-message').textContent = 'ベット額を選んでください';
+      document.getElementById('bj-bet-box').classList.remove('hidden-el');
+      document.getElementById('bj-play-actions').classList.add('hidden-el');
+      document.getElementById('bj-end-actions').classList.add('hidden-el');
+    }
+
+    document.getElementById('bj-clear').addEventListener('click', () => clearBet('bj'));
+    document.getElementById('bj-deal').addEventListener('click', () => {
+      if (bets.bj <= 0) return;
+      bjDeck = createDeck();
+      bjPlayer = [bjDeck.pop(), bjDeck.pop()];
+      bjDealer = [bjDeck.pop(), bjDeck.pop()];
+      bjOver = false;
+
+      document.getElementById('bj-bet-box').classList.add('hidden-el');
+      document.getElementById('bj-play-actions').classList.remove('hidden-el');
+      document.getElementById('bj-end-actions').classList.add('hidden-el');
+      document.getElementById('bj-message').textContent = 'ヒットかスタンドを選択';
+      renderBJ();
+
+      const pVal = bjScore(bjPlayer);
+      const dVal = bjScore(bjDealer);
+      if (pVal === 21 && dVal === 21) finishBJ('push', '双方BJ！引き分け');
+      else if (pVal === 21) finishBJ('bj', 'ブラックジャック！');
+    });
+
+    document.getElementById('bj-hit').addEventListener('click', () => {
+      if (bjOver) return;
+      bjPlayer.push(bjDeck.pop());
+      renderBJ();
+      const pVal = bjScore(bjPlayer);
+      if (pVal > 21) finishBJ('lose', 'バースト！負け');
+      else if (pVal === 21) document.getElementById('bj-stand').click();
+    });
+
+    document.getElementById('bj-stand').addEventListener('click', () => {
+      if (bjOver) return;
+      bjOver = true;
+      while (bjScore(bjDealer) < 17) bjDealer.push(bjDeck.pop());
+      const pVal = bjScore(bjPlayer);
+      const dVal = bjScore(bjDealer);
+      if (dVal > 21) finishBJ('win', 'ディーラーバースト！勝ち！');
+      else if (pVal > dVal) finishBJ('win', 'あなたの勝ち！');
+      else if (pVal < dVal) finishBJ('lose', 'ディーラーの勝ち…');
+      else finishBJ('push', '引き分け');
+    });
+
+    document.getElementById('bj-next').addEventListener('click', resetBJRound);
+
+    // ==========================================
+    // 2. ハイアンドロー（連勝乗算・1敗で全額没収）
+    // ==========================================
+    function getHLPot() {
+      if (bets.hl <= 0) return 0;
+      return Math.max(1, Math.floor(bets.hl * hlMultiplier));
+    }
+
+    function computeHLOdds(currentNum, remainingDeck) {
+      const pool = remainingDeck && remainingDeck.length > 0
+        ? remainingDeck.map(c => c.numValue)
+        : RANKS.map((_, idx) => idx + 1);
+
+      const total = pool.length;
+      const highCount = pool.filter(v => v > currentNum).length;
+      const lowCount = pool.filter(v => v < currentNum).length;
+
+      const calcSingle = (winCount) => {
+        if (winCount <= 0) return null;
+        const prob = winCount / total;
+        const raw = (1 / prob) * 0.85;
+        const clamped = Math.max(1.03, Math.min(12.0, raw));
+        return Math.round(clamped * 100) / 100;
+      };
+
+      return {
+        high: calcSingle(highCount),
+        low: calcSingle(lowCount),
+        highCount,
+        lowCount,
+        total
+      };
+    }
+
+    function updateHLStreakUI() {
+      document.getElementById('hl-streak-count').textContent = hlStreak;
+      document.getElementById('hl-total-mult').textContent = hlMultiplier.toFixed(2);
+      document.getElementById('hl-pot-val').textContent = hlActive ? getHLPot() : 0;
+
+      const highBtn = document.getElementById('hl-high');
+      const lowBtn = document.getElementById('hl-low');
+      const highOddsEl = document.getElementById('hl-high-odds');
+      const lowOddsEl = document.getElementById('hl-low-odds');
+      const cashoutRow = document.getElementById('hl-cashout-row');
+      const cashoutBtn = document.getElementById('hl-cashout');
+
+      if (!hlActive || !hlCurrentCard) {
+        highOddsEl.textContent = '-';
+        lowOddsEl.textContent = '-';
+        highBtn.disabled = true;
+        lowBtn.disabled = true;
+        cashoutRow.classList.add('hidden-el');
+        return;
+      }
+
+      hlCurrentOdds = computeHLOdds(hlCurrentCard.numValue, hlDeck);
+
+      if (hlCurrentOdds.high !== null) {
+        highOddsEl.textContent = `×${hlCurrentOdds.high.toFixed(2)} (${hlCurrentOdds.highCount}/${hlCurrentOdds.total})`;
+        highBtn.disabled = false;
+      } else {
+        highOddsEl.textContent = '該当なし';
+        highBtn.disabled = true;
+      }
+
+      if (hlCurrentOdds.low !== null) {
+        lowOddsEl.textContent = `×${hlCurrentOdds.low.toFixed(2)} (${hlCurrentOdds.lowCount}/${hlCurrentOdds.total})`;
+        lowBtn.disabled = false;
+      } else {
+        lowOddsEl.textContent = '該当なし';
+        lowBtn.disabled = true;
+      }
+
+      if (hlStreak > 0) {
+        cashoutRow.classList.remove('hidden-el');
+        cashoutBtn.textContent = `ここで確定して受け取る (+${getHLPot()} コイン)`;
+      } else {
+        cashoutRow.classList.add('hidden-el');
+      }
+    }
+
+    function resetHLRound() {
+      hlDeck = [];
+      hlCurrentCard = null;
+      hlStreak = 0;
+      hlMultiplier = 1;
+      hlActive = false;
+      hlCurrentOdds = { high: null, low: null };
+      document.getElementById('hl-card-area').innerHTML = '';
+      document.getElementById('hl-message').textContent = 'ベット額を選んで開始してください';
+      document.getElementById('hl-bet-box').classList.remove('hidden-el');
+      document.getElementById('hl-guess-actions').classList.add('hidden-el');
+      document.getElementById('hl-cashout-row').classList.add('hidden-el');
+      document.getElementById('hl-end-actions').classList.add('hidden-el');
+      updateHLStreakUI();
+    }
+
+    document.getElementById('hl-clear').addEventListener('click', () => clearBet('hl'));
+
+    document.getElementById('hl-start').addEventListener('click', () => {
+      if (bets.hl <= 0 || hlActive) return;
+      hlDeck = createDeck();
+      hlCurrentCard = hlDeck.pop();
+      hlStreak = 0;
+      hlMultiplier = 1;
+      hlActive = true;
+
+      const area = document.getElementById('hl-card-area');
+      area.innerHTML = '';
+      area.appendChild(renderCardNode(hlCurrentCard));
+
+      document.getElementById('hl-bet-box').classList.add('hidden-el');
+      document.getElementById('hl-guess-actions').classList.remove('hidden-el');
+      document.getElementById('hl-end-actions').classList.add('hidden-el');
+      document.getElementById('hl-message').textContent = 'HIGH か LOW を選んで連勝を狙おう！';
+      persistCurrentBalance();
+      updateHLStreakUI();
+      syncAllUI();
+    });
+
+    function guessHL(choice) {
+      if (!hlActive || !hlCurrentCard || bets.hl <= 0) return;
+      const stepMult = choice === 'high' ? hlCurrentOdds.high : hlCurrentOdds.low;
+      if (!stepMult) return;
+
+      const nextCard = hlDeck.pop();
+      const area = document.getElementById('hl-card-area');
+      area.appendChild(renderCardNode(nextCard));
+
+      const isHigh = nextCard.numValue > hlCurrentCard.numValue;
+      const isLow = nextCard.numValue < hlCurrentCard.numValue;
+      const won = (choice === 'high' && isHigh) || (choice === 'low' && isLow);
+
+      if (won) {
+        hlStreak += 1;
+        hlMultiplier = Math.round(hlMultiplier * stepMult * 100) / 100;
+        hlCurrentCard = nextCard;
+
+        if (hlDeck.length === 0) {
+          cashoutHL('デッキ完走！');
+          return;
+        }
+
+        document.getElementById('hl-message').textContent =
+          `${hlStreak}連勝！累積 ${hlMultiplier.toFixed(2)}倍（現在 ${getHLPot()} コイン）`;
+        updateHLStreakUI();
+      } else {
+        const lostPot = getHLPot();
+        const reason = nextCard.numValue === hlCurrentCard.numValue ? '同数' : '予想外れ';
+        bets.hl = 0;
+        hlActive = false;
+        hlCurrentCard = null;
+        persistCurrentBalance();
+        updateHLStreakUI();
+        syncAllUI();
+
+        document.getElementById('hl-message').textContent =
+          `${reason}（${nextCard.rank}）… ${lostPot} コイン没収！`;
+        document.getElementById('hl-guess-actions').classList.add('hidden-el');
+        document.getElementById('hl-cashout-row').classList.add('hidden-el');
+        document.getElementById('hl-end-actions').classList.remove('hidden-el');
+      }
+    }
+
+    function cashoutHL(prefixText = '確定！') {
+      if (!hlActive || bets.hl <= 0) return;
+      const payout = getHLPot();
+      const finalStreak = hlStreak;
+      const finalMult = hlMultiplier;
+
+      bets.hl = 0;
+      hlActive = false;
+      hlCurrentCard = null;
+      updateHLStreakUI();
+      changeBalance(payout);
+
+      document.getElementById('hl-message').textContent =
+        `${prefixText} ${finalStreak}連勝・${finalMult.toFixed(2)}倍で +${payout} コイン獲得！`;
+      document.getElementById('hl-guess-actions').classList.add('hidden-el');
+      document.getElementById('hl-cashout-row').classList.add('hidden-el');
+      document.getElementById('hl-end-actions').classList.remove('hidden-el');
+    }
+
+    document.getElementById('hl-high').addEventListener('click', () => guessHL('high'));
+    document.getElementById('hl-low').addEventListener('click', () => guessHL('low'));
+    document.getElementById('hl-cashout').addEventListener('click', () => cashoutHL('確定！'));
+    document.getElementById('hl-next').addEventListener('click', resetHLRound);
+
+    // ==========================================
+    // 3. 回転ルーレット（最大4枠・個別掛け金）
+    // ==========================================
+    const wheelSvg = document.getElementById('rl-wheel-svg');
+    const rlNumberGridEl = document.getElementById('rl-number-grid');
+    const rlSlotsListEl = document.getElementById('rl-slots-list');
+    let wheelAngle = 0;
+    let rlChoice = { id: 'red', type: 'red', value: null, label: '赤（2倍）', multiplier: 2 };
+
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = ((angleDeg - 90) * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function buildRouletteWheel() {
+      const count = WHEEL_NUMBERS.length;
+      const sliceDeg = 360 / count;
+      const outerR = 116;
+      const textR = 96;
+      const ns = 'http://www.w3.org/2000/svg';
+
+      WHEEL_NUMBERS.forEach((num, i) => {
+        const startDeg = i * sliceDeg - sliceDeg / 2;
+        const endDeg = startDeg + sliceDeg;
+        const startPt = polarToCartesian(0, 0, outerR, startDeg);
+        const endPt = polarToCartesian(0, 0, outerR, endDeg);
+
+        const fill = num === 0 ? '#16a34a' : (RED_NUMBERS.has(num) ? '#dc2626' : '#1f2937');
+
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute(
+          'd',
+          `M 0 0 L ${startPt.x} ${startPt.y} A ${outerR} ${outerR} 0 0 1 ${endPt.x} ${endPt.y} Z`
+        );
+        path.setAttribute('fill', fill);
+        path.setAttribute('stroke', '#f3f4f6');
+        path.setAttribute('stroke-width', '0.8');
+        wheelSvg.appendChild(path);
+
+        const midDeg = i * sliceDeg;
+        const labelPt = polarToCartesian(0, 0, textR, midDeg);
+        const text = document.createElementNS(ns, 'text');
+        text.setAttribute('x', labelPt.x);
+        text.setAttribute('y', labelPt.y);
+        text.setAttribute('fill', '#ffffff');
+        text.setAttribute('font-size', '9.5');
+        text.setAttribute('font-weight', 'bold');
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('dominant-baseline', 'central');
+        text.setAttribute('transform', `rotate(${midDeg}, ${labelPt.x}, ${labelPt.y})`);
+        text.textContent = num;
+        wheelSvg.appendChild(text);
+      });
+    }
+
+    function highlightChoiceButtons() {
+      const activeIds = new Set(rlSlots.map(s => s.id));
+      document.querySelectorAll('#view-rl .choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.choiceId === rlChoice.id);
+        btn.classList.toggle('has-bet', activeIds.has(btn.dataset.choiceId));
+      });
+    }
+
+    function setRouletteChoice(nextChoice) {
+      if (isRouletteSpinning) return;
+      rlChoice = nextChoice;
+      document.getElementById('rl-choice-label').textContent = rlChoice.label;
+      highlightChoiceButtons();
+    }
+
+    function buildNumberBetGrid() {
+      const outsideMeta = {
+        red: { label: '赤（2倍）', multiplier: 2 },
+        black: { label: '黒（2倍）', multiplier: 2 },
+        even: { label: '偶数（2倍）', multiplier: 2 },
+        odd: { label: '奇数（2倍）', multiplier: 2 },
+        low: { label: 'LOW 1-18（2倍）', multiplier: 2 },
+        high: { label: 'HIGH 19-36（2倍）', multiplier: 2 },
+        dozen1: { label: '1st 12（3倍）', multiplier: 3 },
+        dozen2: { label: '2nd 12（3倍）', multiplier: 3 },
+        dozen3: { label: '3rd 12（3倍）', multiplier: 3 }
+      };
+
+      document.querySelectorAll('[data-rl-choice]').forEach(btn => {
+        const key = btn.dataset.rlChoice;
+        const meta = outsideMeta[key];
+        btn.dataset.choiceId = key;
+        btn.addEventListener('click', () => {
+          setRouletteChoice({ id: key, type: key, value: null, label: meta.label, multiplier: meta.multiplier });
+        });
+      });
+
+      for (let n = 0; n <= 36; n++) {
+        const btn = document.createElement('button');
+        const colorClass = n === 0 ? 'rl-num-green' : (RED_NUMBERS.has(n) ? 'rl-num-red' : 'rl-num-black');
+        const choiceId = `straight-${n}`;
+        btn.className = `rl-num-btn choice-btn ${colorClass}`;
+        btn.dataset.choiceId = choiceId;
+        btn.textContent = n;
+        btn.addEventListener('click', () => {
+          setRouletteChoice({
+            id: choiceId,
+            type: 'straight',
+            value: n,
+            label: `数字 ${n}（36倍）`,
+            multiplier: 36
+          });
+        });
+        rlNumberGridEl.appendChild(btn);
+      }
+
+      highlightChoiceButtons();
+    }
+
+    function addRouletteBet(amount) {
+      if (isRouletteSpinning || balance < amount || amount <= 0) return;
+      const existing = rlSlots.find(s => s.id === rlChoice.id);
+      if (!existing && rlSlots.length >= MAX_RL_SLOTS) {
+        alert(`賭け枠は最大${MAX_RL_SLOTS}個までです`);
+        return;
+      }
+
+      balance -= amount;
+      if (existing) {
+        existing.amount += amount;
+      } else {
+        rlSlots.push({
+          ...rlChoice,
+          amount
+        });
+      }
+
+      renderRouletteSlots();
+      persistCurrentBalance();
+      syncAllUI();
+    }
+
+    function removeRouletteSlot(slotId) {
+      if (isRouletteSpinning) return;
+      const target = rlSlots.find(s => s.id === slotId);
+      if (!target) return;
+      balance += target.amount;
+      rlSlots = rlSlots.filter(s => s.id !== slotId);
+      renderRouletteSlots();
+      persistCurrentBalance();
+      syncAllUI();
+    }
+
+    function renderRouletteSlots() {
+      rlSlotsListEl.innerHTML = '';
+      if (rlSlots.length === 0) {
+        const empty = document.createElement('div');
+        empty.style.fontSize = '0.8rem';
+        empty.style.color = '#a7f3d0';
+        empty.textContent = '賭ける場所を選び、下のチップで掛け金を追加してください（最大4枠）';
+        rlSlotsListEl.appendChild(empty);
+      } else {
+        rlSlots.forEach(slot => {
+          const row = document.createElement('div');
+          row.className = 'rl-slot-item';
+
+          const meta = document.createElement('div');
+          meta.className = 'rl-slot-meta';
+          meta.innerHTML = `<span>${slot.label}</span><span class="rl-slot-amount">${slot.amount} コイン</span>`;
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'rl-slot-remove';
+          delBtn.textContent = '取消';
+          delBtn.disabled = isRouletteSpinning;
+          delBtn.addEventListener('click', () => removeRouletteSlot(slot.id));
+
+          row.appendChild(meta);
+          row.appendChild(delBtn);
+          rlSlotsListEl.appendChild(row);
+        });
+      }
+      highlightChoiceButtons();
+    }
+
+    function evaluateRouletteWin(slot, landed) {
+      if (slot.type === 'straight') return landed === slot.value;
+      if (landed === 0) return false;
+      if (slot.type === 'red') return RED_NUMBERS.has(landed);
+      if (slot.type === 'black') return !RED_NUMBERS.has(landed);
+      if (slot.type === 'even') return landed % 2 === 0;
+      if (slot.type === 'odd') return landed % 2 === 1;
+      if (slot.type === 'low') return landed >= 1 && landed <= 18;
+      if (slot.type === 'high') return landed >= 19 && landed <= 36;
+      if (slot.type === 'dozen1') return landed >= 1 && landed <= 12;
+      if (slot.type === 'dozen2') return landed >= 13 && landed <= 24;
+      if (slot.type === 'dozen3') return landed >= 25 && landed <= 36;
+      return false;
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    document.getElementById('rl-clear').addEventListener('click', () => clearBet('rl'));
+
+    document.getElementById('rl-spin').addEventListener('click', () => {
+      if (rlSlots.length === 0 || isRouletteSpinning) return;
+      isRouletteSpinning = true;
+      const roundSlots = rlSlots.map(s => ({ ...s }));
+      rlSlots = [];
+      renderRouletteSlots();
+      persistCurrentBalance();
+      syncAllUI();
+
+      const numEl = document.getElementById('rl-num');
+      const colorEl = document.getElementById('rl-color');
+      const msgEl = document.getElementById('rl-message');
+      msgEl.textContent = 'スピン中...';
+
+      const count = WHEEL_NUMBERS.length;
+      const sliceDeg = 360 / count;
+      const winningIndex = Math.floor(Math.random() * count);
+      const landed = WHEEL_NUMBERS[winningIndex];
+
+      const targetMod = (360 - winningIndex * sliceDeg) % 360;
+      const currentMod = ((wheelAngle % 360) + 360) % 360;
+      let deltaToTarget = targetMod - currentMod;
+      if (deltaToTarget < 0) deltaToTarget += 360;
+
+      const extraSpins = 360 * 5;
+      const startAngle = wheelAngle;
+      const finalAngle = startAngle + extraSpins + deltaToTarget;
+      const duration = 2600;
+      const startTime = performance.now();
+
+      function animateWheel(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutCubic(progress);
+
+        wheelAngle = startAngle + (finalAngle - startAngle) * eased;
+        wheelSvg.style.transform = `rotate(${wheelAngle}deg)`;
+
+        const normAngle = ((wheelAngle % 360) + 360) % 360;
+        const activeIdx = Math.round(((360 - normAngle) % 360) / sliceDeg) % count;
+        const liveNum = WHEEL_NUMBERS[activeIdx];
+        numEl.textContent = liveNum;
+        colorEl.textContent = liveNum === 0 ? 'GREEN' : (RED_NUMBERS.has(liveNum) ? 'RED' : 'BLACK');
+
+        if (progress < 1) {
+          requestAnimationFrame(animateWheel);
+        } else {
+          wheelAngle = finalAngle;
+          wheelSvg.style.transform = `rotate(${wheelAngle}deg)`;
+
+          const isRed = RED_NUMBERS.has(landed);
+          const colorName = landed === 0 ? 'GREEN' : (isRed ? 'RED' : 'BLACK');
+          numEl.textContent = landed;
+          colorEl.textContent = colorName;
+          colorEl.className = 'wheel-hub-color ' + (landed === 0 ? 'color-green' : (isRed ? 'color-red' : 'color-black'));
+
+          let totalPayout = 0;
+          let hitCount = 0;
+          roundSlots.forEach(slot => {
+            if (evaluateRouletteWin(slot, landed)) {
+              totalPayout += slot.amount * slot.multiplier;
+              hitCount += 1;
+            }
+          });
+
+          isRouletteSpinning = false;
+          if (totalPayout > 0) {
+            changeBalance(totalPayout);
+            msgEl.textContent = `${landed} (${colorName})！${hitCount}枠的中 (+${totalPayout} コイン)`;
+          } else {
+            persistCurrentBalance();
+            syncAllUI();
+            msgEl.textContent = `${landed} (${colorName})…ハズレ`;
+          }
+        }
+      }
+
+      requestAnimationFrame(animateWheel);
+    });
+
+    // 初期描画＆前回ログインの復元
+    buildRouletteWheel();
+    buildNumberBetGrid();
+    renderRouletteSlots();
+    updateHLStreakUI();
+
+    const savedSessionId = localStorage.getItem(STORAGE_SESSION_KEY);
+    const initialStore = loadAllUsersStore();
+    if (savedSessionId && initialStore[savedSessionId]) {
+      currentUserId = savedSessionId;
+      balance = Number(initialStore[savedSessionId].balance) || 0;
+      enterLoggedInLobby();
+    } else {
+      syncAllUI();
+    }
+  </script>
+</body>
+</html>
